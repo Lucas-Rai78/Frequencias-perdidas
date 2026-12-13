@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#171d1a" />
+    <title>Frequências Perdidas — Rádio de lugares imaginários</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="shell">
+      <header class="masthead">
+        <a class="brand" href="./" aria-label="Frequências Perdidas, início"
+          ><span class="brand-mark" aria-hidden="true">◉</span> FP<span
+            class="brand-dot"
+            >.</span
+          ></a
+        >
+        <span class="mast-label">INSTITUTO DE ESCUTA IMPOSSÍVEL / 001</span>
+        <span class="edition"
+          ><span class="status-dot"></span> EDIÇÃO EXPERIMENTAL</span
+        >
+      </header>
+      <main>
+        <section class="intro" aria-labelledby="main-title">
+          <div>
+            <p class="eyebrow">
+              <span class="line"></span> UMA RÁDIO PARA O QUE NÃO EXISTE
+            </p>
+            <h1 id="main-title">Frequências<br /><em>perdidas.</em></h1>
+          </div>
+          <p class="intro-copy">
+            Em algum lugar entre o ruído e o silêncio, existem histórias que
+            ninguém ouviu. Sintonize o rádio, encontre transmissões impossíveis
+            e guarde seus fragmentos.
+          </p>
+        </section>
+        <div class="workspace">
+          <section class="receiver panel" aria-labelledby="receiver-title">
+            <div class="panel-header">
+              <h2 id="receiver-title">
+                <span class="number">01</span> RECEPTOR ANALÓGICO
+              </h2>
+              <span class="small-label">FM / 88–108 MHz</span>
+            </div>
+            <div class="display">
+              <div class="display-top">
+                <span
+                  ><span class="signal-led" id="signalLed"></span>
+                  <span id="signalState">BUSCANDO SINAL</span></span
+                ><span>CANAL ABERTO</span>
+              </div>
+              <div class="readout">
+                <div>
+                  <output id="frequencyValue" for="frequency">88.0</output
+                  ><span class="mhz">MHz</span>
+                </div>
+                <span class="readout-code">REC–01<br />FM WIDE</span>
+              </div>
+              <svg
+                class="waveform"
+                viewBox="0 0 640 90"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <defs>
+                  <pattern
+                    id="grid"
+                    width="32"
+                    height="22.5"
+                    patternUnits="userSpaceOnUse"
+                  >
+                    <path
+                      d="M 32 0 L 0 0 0 22.5"
+                      fill="none"
+                      stroke="#34443c"
+                      stroke-width="1"
+                    />
+                  </pattern>
+                </defs>
+                <rect width="640" height="90" fill="url(#grid)" />
+                <path d="M0 45 H640" stroke="#40594a" stroke-dasharray="3 6" />
+                <path
+                  id="wavePath"
+                  d="M0 45 L640 45"
+                  fill="none"
+                  stroke="#d6f29a"
+                  stroke-width="1.6"
+                  vector-effect="non-scaling-stroke"
+                />
+              </svg>
+              <div class="meter-row">
+                <span>INTENSIDADE</span>
+                <div
+                  class="meter"
+                  id="signalMeter"
+                  role="progressbar"
+                  aria-label="Intensidade do sinal"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  aria-valuenow="0"
+                ></div>
+                <span id="signalPercent">0%</span>
+              </div>
+            </div>
+            <div class="tuning">
+              <div class="tuning-header">
+                <label for="frequency">SINTONIA MANUAL</label
+                ><span>Arraste ou use as setas</span>
+              </div>
+              <input
+                type="range"
+                id="frequency"
+                min="88"
+                max="108"
+                step="0.1"
+                value="88"
+                aria-label="Frequência em megahertz"
+              />
+              <div class="scale" aria-hidden="true">
+                <span>88</span><span>92</span><span>96</span><span>100</span
+                ><span>104</span><span>108</span>
+              </div>
+            </div>
+            <div class="controls">
+              <button
+                type="button"
+                class="btn secondary"
+                id="previousButton"
+                aria-label="Diminuir frequência em 0,1 MHz"
+              >
+                −</button
+              ><button
+                type="button"
+                class="btn secondary"
+                id="nextButton"
+                aria-label="Aumentar frequência em 0,1 MHz"
+              >
+                +</button
+              ><button type="button" class="btn secondary scan" id="scanButton">
+                <span aria-hidden="true">↗</span> Buscar sinal</button
+              ><button
+                type="button"
+                class="btn secondary audio"
+                id="audioButton"
+                aria-pressed="false"
+              >
+                <span aria-hidden="true">♪</span>
+                <span id="audioLabel">Som desligado</span>
+              </button>
+            </div>
+          </section>
+          <section
+            class="transmission panel"
+            aria-labelledby="transmission-title"
+          >
+            <div class="panel-header">
+              <h2 id="transmission-title">
+                <span class="number">02</span> TRANSMISSÃO
+              </h2>
+              <span class="small-label" id="stationCode">SEM ID</span>
+            </div>
+            <div class="station-art" id="stationArt" aria-hidden="true">
+              <div class="orbit orbit-a"></div>
+              <div class="orbit orbit-b"></div>
+              <div class="orbit orbit-c"></div>
+              <span id="stationSymbol">✳</span
+              ><span class="art-coordinate">23° 00′ / ∞</span>
+            </div>
+            <div class="station-content" aria-live="polite" aria-atomic="true">
+              <p class="station-kicker" id="stationKicker">
+                NENHUMA TRANSMISSÃO IDENTIFICADA
+              </p>
+              <h3 id="stationName">Entre estações</h3>
+              <p id="stationDescription">
+                O silêncio também tem uma frequência. Mova o seletor até
+                encontrar um sinal suficientemente forte.
+              </p>
+            </div>
+            <button
+              class="btn primary"
+              type="button"
+              id="captureButton"
+              disabled
+            >
+              Arquivar fragmento <span aria-hidden="true">↘</span>
+            </button>
+          </section>
+        </div>
+        <section class="archive" aria-labelledby="archive-title">
+          <div class="archive-header">
+            <div>
+              <p class="eyebrow">
+                <span class="line"></span> REGISTRO DE CAMPO
+              </p>
+              <h2 id="archive-title">Seu arquivo de escuta</h2>
+            </div>
+            <div class="archive-progress">
+              <span id="archiveCount">00 / 05</span>
+              <div class="progress-track"><div id="archiveProgress"></div></div>
+            </div>
+          </div>
+          <p class="archive-note" id="archiveNote">
+            Cinco transmissões estão escondidas nesta faixa. Você não precisa
+            encontrá-las em ordem.
+          </p>
+          <div class="archive-grid" id="archiveGrid"></div>
+          <div class="archive-bottom">
+            <p id="feedback" role="status">
+              Os fragmentos encontrados ficam salvos neste navegador.
+            </p>
+            <button type="button" class="text-btn" id="resetButton" hidden>
+              Limpar arquivo
+            </button>
+          </div>
+        </section>
+      </main>
+      <footer>
+        <span>FP. — UM EXPERIMENTO DE FICÇÃO INTERATIVA</span
+        ><span>SEM ANTENA. SEM INTERNET. SÓ IMAGINAÇÃO.</span>
+      </footer>
+    </div>
+  </body>
+</html>
